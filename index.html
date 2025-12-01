@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stazione di Bilanciamento Aether - Steampunk Edition</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="gear-frame">
+        <h1><span class="glow">G</span>ilda degli <span class="glow">A</span>lchimisti a Vapore</h1>
+        <p>Il Bilanciamento Preciso è la Chiave per l'Aether Libero.</p>
+    </header>
+
+    <main>
+        <section id="minigame-container" class="panel">
+            <h2><i class="icon-gauge"></i> Bilancia il Vapore-Condensatore</h2>
+            <p>Regola le tre valvole per portare tutti i manometri nella zona verde. Fallo in meno di 10 tentativi!</p>
+
+            <div id="game-area">
+                
+                <div id="gauges-container">
+                    <div class="gauge-wrapper">
+                        <div class="gauge" id="gauge-1">
+                            <div class="needle" id="needle-1"></div>
+                        </div>
+                        <span class="gauge-label">Flusso A</span>
+                    </div>
+
+                    <div class="gauge-wrapper">
+                        <div class="gauge" id="gauge-2">
+                            <div class="needle" id="needle-2"></div>
+                        </div>
+                        <span class="gauge-label">Flusso B</span>
+                    </div>
+
+                    <div class="gauge-wrapper">
+                        <div class="gauge" id="gauge-3">
+                            <div class="needle" id="needle-3"></div>
+                        </div>
+                        <span class="gauge-label">Flusso C</span>
+                    </div>
+                </div>
+
+                <div id="valve-controls">
+                    <div class="valve-control">
+                        <label for="valve-1">Valvola I (0-100)</label>
+                        <input type="range" id="valve-1" min="0" max="100" value="50" class="valve-slider">
+                        <span class="slider-value" id="val-1">50</span>
+                    </div>
+                    <div class="valve-control">
+                        <label for="valve-2">Valvola II (0-100)</label>
+                        <input type="range" id="valve-2" min="0" max="100" value="50" class="valve-slider">
+                        <span class="slider-value" id="val-2">50</span>
+                    </div>
+                    <div class="valve-control">
+                        <label for="valve-3">Valvola III (0-100)</label>
+                        <input type="range" id="valve-3" min="0" max="100" value="50" class="valve-slider">
+                        <span class="slider-value" id="val-3">50</span>
+                    </div>
+                </div>
+
+                <button id="activate-button">ATTIVA CONDENSATORE</button>
+                <p id="message" class="hint-text"></p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Schemi e Manutenzione</h2>
+            <p>I diari di bordo sono stati riorganizzati e archiviati. Controllare la pressione prima di ogni volo.</p>
+            <ul>
+                <li>Istruzioni: Calibrazione Flussi A-B-C</li>
+                <li>Diagramma: Motore a Reazione di Clockwork</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="gear-frame">
+        <p>&copy; 1892 - Dipartimento di Ingegneria Aerodinamica</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

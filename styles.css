@@ -1,0 +1,257 @@
+/* Stile Steampunk Esteso (styles.css) */
+
+/* Importa font */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto+Mono:wght@400;700&display=swap');
+
+/* Variabili per i colori Steampunk */
+:root {
+    --color-background-dark: #1e1a17; 
+    --color-brass: #b8860b; 
+    --color-copper: #cd7f32; 
+    --color-text-light: #e0d0b8; 
+    --color-glow: #ffc300; 
+    --color-steam-green: #38761d; /* Il colore della zona verde target */
+    --color-error-red: #cc0000;
+}
+
+body {
+    background-color: var(--color-background-dark);
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><defs><pattern id="p" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="%232e2a27"/></pattern></defs><rect width="100" height="100" fill="url(%23p)"/></svg>');
+    color: var(--color-text-light);
+    font-family: 'Roboto Mono', monospace;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Stili Header, Footer, H1, H2 e Panel (come prima) */
+header, footer {
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 20px 0;
+    border-top: 3px solid var(--color-copper);
+    border-bottom: 3px solid var(--color-copper);
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3em;
+    color: var(--color-brass);
+    text-shadow: 0 0 10px var(--color-glow);
+    margin-bottom: 5px;
+}
+
+h2 {
+    color: var(--color-copper);
+    border-bottom: 2px dashed var(--color-brass);
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 1.8em;
+}
+
+.glow {
+    color: var(--color-glow);
+    text-shadow: 0 0 5px var(--color-glow);
+}
+
+main {
+    max-width: 1000px; /* Allargato leggermente per i manometri */
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.panel {
+    background-color: #383431; 
+    border: 5px ridge var(--color-brass);
+    padding: 25px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8), inset 0 0 8px rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+/* --- Minigioco Styling: Manometri (Gauges) --- */
+
+#gauges-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.gauge-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.gauge-label {
+    color: var(--color-copper);
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.gauge {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: #000; /* Interno nero per contrasto */
+    border: 8px double var(--color-brass); /* Bordo esterno spesso in ottone */
+    position: relative;
+    box-shadow: 0 0 10px rgba(0,0,0,0.8), inset 0 0 15px rgba(255,255,255,0.1);
+    overflow: hidden; /* Nasconde l'ago quando esce */
+}
+
+/* Gradazione del Manometro (l'anello target) */
+.gauge::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: 90%;
+    border-radius: 50%;
+    /* Crea la banda verde (target) usando il box-shadow */
+    box-shadow: 
+        0 0 0 15px var(--color-error-red), /* Banda esterna rossa (pericolo) */
+        0 0 0 10px var(--color-steam-green), /* Banda verde (equilibrio) */
+        0 0 0 5px var(--color-error-red); /* Banda interna rossa (pericolo) */
+    clip-path: polygon(
+        50% 50%,
+        85% 100%,
+        100% 100%,
+        100% 0,
+        0 0,
+        0 100%,
+        15% 100%
+    );
+    /* Clip-path è complesso, meglio usare rotazioni per l'area target se il design fosse più preciso, 
+       ma per un semplice anello di colore questo va bene */
+    background: radial-gradient(circle at center, #000 70%, transparent 71%);
+}
+
+/* L'Ago (Needle) */
+.needle {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    width: 4px;
+    height: 50%;
+    background-color: var(--color-glow);
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(-90deg); /* Inizia a -90deg (0% di pressione) */
+    transition: transform 0.5s ease-out; /* Animazione fluida */
+    z-index: 10;
+}
+
+.needle::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: var(--color-copper);
+    border: 2px solid var(--color-background-dark);
+}
+
+/* --- Minigioco Styling: Valvole (Sliders) --- */
+
+#valve-controls {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    background-color: #2a2623;
+    border: 3px solid var(--color-copper);
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.valve-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 30%;
+}
+
+.valve-control label {
+    margin-bottom: 10px;
+    color: var(--color-brass);
+    font-size: 0.9em;
+}
+
+.slider-value {
+    margin-top: 5px;
+    color: var(--color-glow);
+    font-size: 1.2em;
+}
+
+/* Stile per i Range Sliders (le Valvole) */
+.valve-slider {
+    width: 100%;
+    height: 10px;
+    background: #555; /* Corpo della valvola */
+    border: 1px solid var(--color-copper);
+    border-radius: 5px;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+/* Stile del Thumb (Manopola della Valvola) */
+.valve-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    background: var(--color-brass);
+    border: 3px solid var(--color-background-dark);
+    border-radius: 5px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+    cursor: grab;
+}
+
+.valve-slider::-moz-range-thumb {
+    width: 25px;
+    height: 25px;
+    background: var(--color-brass);
+    border: 3px solid var(--color-background-dark);
+    border-radius: 5px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+    cursor: grab;
+}
+
+/* Stile Pulsante "Attiva Condensatore" */
+#activate-button {
+    background-color: var(--color-brass);
+    color: var(--color-background-dark);
+    border: 4px outset var(--color-copper); /* Pulsante 3D */
+    padding: 12px 25px;
+    font-size: 1.3em;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+    transition: all 0.1s ease;
+    margin-top: 10px;
+}
+
+#activate-button:hover {
+    background-color: #d4af37; 
+}
+
+#activate-button:active {
+    border: 4px inset var(--color-copper);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.hint-text {
+    font-style: italic;
+    min-height: 20px;
+    margin-top: 15px;
+}
